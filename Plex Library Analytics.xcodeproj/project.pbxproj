@@ -259,9 +259,13 @@
 			attributes = {
 				BuildIndependentTargetsInParallel = YES;
 				LastUpgradeCheck = 1540;
+				TargetAttributes = {
+					11A7D7A1FD468EF7DEAC67CD = {
+						DevelopmentTeam = M3NJQ46ZD5;
+					};
+				};
 			};
 			buildConfigurationList = 5CE3EFA96E323B79EE67E007 /* Build configuration list for PBXProject "Plex Library Analytics" */;
-			compatibilityVersion = "Xcode 14.0";
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
@@ -271,6 +275,7 @@
 			mainGroup = 4CA65F93263C310303E13EC1;
 			minimizedProjectReferenceProxies = 1;
 			preferredProjectObjectVersion = 77;
+			productRefGroup = BE4EAAAD5108A54C5D5FA23F /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
@@ -392,8 +397,12 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = "Plex Library Analytics/Plex_Library_Analytics.entitlements";
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
+				DEVELOPMENT_TEAM = M3NJQ46ZD5;
+				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_PREVIEWS = YES;
 				ICON_FILE = AppIcon;
 				INFOPLIST_FILE = "Plex Library Analytics/Info.plist";
@@ -401,7 +410,7 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.0.1;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.plexanalytics.Plex-Library-Analytics";
 				SDKROOT = macosx;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
@@ -478,8 +487,13 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = "Plex Library Analytics/Plex_Library_Analytics.entitlements";
+				CODE_SIGN_IDENTITY = "Developer ID Application";
+				CODE_SIGN_INJECT_BASE_ENTITLEMENTS = NO;
+				CODE_SIGN_STYLE = Manual;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
+				DEVELOPMENT_TEAM = M3NJQ46ZD5;
+				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_PREVIEWS = YES;
 				ICON_FILE = AppIcon;
 				INFOPLIST_FILE = "Plex Library Analytics/Info.plist";
@@ -487,7 +501,8 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.0.1;
+				OTHER_CODE_SIGN_FLAGS = "--timestamp";
 				PRODUCT_BUNDLE_IDENTIFIER = "com.plexanalytics.Plex-Library-Analytics";
 				SDKROOT = macosx;
 				SWIFT_COMPILATION_MODE = wholemodule;

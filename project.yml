@@ -28,8 +28,10 @@ targets:
         INFOPLIST_FILE: Plex Library Analytics/Info.plist
         CODE_SIGN_ENTITLEMENTS: Plex Library Analytics/Plex_Library_Analytics.entitlements
         ENABLE_PREVIEWS: true
-        MARKETING_VERSION: "1.0"
-        CURRENT_PROJECT_VERSION: 1
+        MARKETING_VERSION: "1.0.1"
+        CURRENT_PROJECT_VERSION: 2
+        DEVELOPMENT_TEAM: M3NJQ46ZD5
+        ENABLE_HARDENED_RUNTIME: YES
         ICON_FILE: AppIcon
         COMBINE_HIDPI_IMAGES: true
         SWIFT_EMIT_LOC_STRINGS: true
@@ -40,7 +42,15 @@ targets:
         Debug:
           SWIFT_ACTIVE_COMPILATION_CONDITIONS: DEBUG
           SWIFT_OPTIMIZATION_LEVEL: "-Onone"
+          # Local development: ad-hoc "Sign to Run Locally" (no Apple Development cert required)
+          CODE_SIGN_STYLE: Automatic
+          CODE_SIGN_IDENTITY: "-"
         Release:
           SWIFT_COMPILATION_MODE: wholemodule
+          # Distribution: Developer ID, hardened runtime, notarized via scripts/release.sh
+          CODE_SIGN_STYLE: Manual
+          CODE_SIGN_IDENTITY: "Developer ID Application"
+          CODE_SIGN_INJECT_BASE_ENTITLEMENTS: NO
+          OTHER_CODE_SIGN_FLAGS: "--timestamp"
     entitlements:
       path: Plex Library Analytics/Plex_Library_Analytics.entitlements

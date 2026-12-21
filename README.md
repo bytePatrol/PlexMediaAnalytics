@@ -86,7 +86,7 @@ Tune the app to your workflow without touching a config file.
 3. Open the DMG and drag **Plex Library Analytics.app** to your **Applications** folder
 4. Launch the app and connect your server
 
-> **First launch:** macOS may show a Gatekeeper warning because the app is not notarized. Right-click the app icon → **Open** → **Open** to allow it.
+Releases from v1.0.1 onward are signed with a Developer ID certificate and notarized by Apple, so the app opens normally with no Gatekeeper workaround.
 
 ### Connect Your Server
 
@@ -121,12 +121,13 @@ cd PlexMediaAnalytics
 # 2. Generate the Xcode project
 xcodegen generate
 
-# 3. Build (Release)
+# 3. Build (Release, ad-hoc signed for local use)
 xcodebuild \
   -project "Plex Library Analytics.xcodeproj" \
   -scheme "Plex Library Analytics" \
   -configuration Release \
   -derivedDataPath build \
+  CODE_SIGN_STYLE=Automatic CODE_SIGN_IDENTITY=- DEVELOPMENT_TEAM= \
   build
 
 # 4. Install to Applications
@@ -137,7 +138,25 @@ ditto "build/Build/Products/Release/Plex Library Analytics.app" \
 open "/Applications/Plex Library Analytics.app"
 ```
 
-Or open in Xcode and press **⌘R** to build and run directly.
+Or open in Xcode and press **⌘R** to build and run directly (the Debug configuration signs ad-hoc, so no certificate is needed).
+
+The Release configuration is set up for the maintainer's Developer ID certificate, which is why step 3 overrides the signing settings.
+
+### Signed & Notarized Release (maintainers)
+
+`scripts/release.sh` produces the distributable DMG. It archives the Release configuration, exports it with Developer ID signing (`scripts/ExportOptions.plist`), notarizes and staples the app, builds and signs the DMG, notarizes and staples the DMG, then verifies everything with `codesign`, `spctl` and `stapler`.
+
+```bash
+# One-time: store notarization credentials (app-specific password from appleid.apple.com)
+xcrun notarytool store-credentials notarytool-profile \
+  --apple-id <apple-id> --team-id M3NJQ46ZD5 --password <app-specific-password>
+
+scripts/release.sh                   # full signed + notarized build
+scripts/release.sh --skip-notarize   # signing and DMG only, no Apple submission
+NOTARY_PROFILE=other-profile scripts/release.sh   # use a different keychain profile
+```
+
+Output goes to `build/release/` (git-ignored): `Plex Library Analytics.dmg`, the exported `.app`, and `notarization.txt` listing the notary submission IDs. Upload the DMG to the GitHub release; GitHub names the asset `Plex.Library.Analytics.dmg`.
 
 ---
 
